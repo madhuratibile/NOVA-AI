@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI - Smart Robot Assistant</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: radial-gradient(circle at top, #17265b, #050816 65%);
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26366b;
+}
+
+.logo {
+  color: #55eaff;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.status {
+  color: #6bffbb;
+  font-size: 12px;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.robot {
+  width: 180px;
+  height: 180px;
+  margin: 25px auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #245b9d, #07152e);
+  border: 3px solid #52eaff;
+  box-shadow: 0 0 35px #00d9ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 85px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+h1 {
+  color: #65eaff;
+  margin: 12px 0;
+  font-size: 27px;
+}
+
+.subtitle {
+  color: #b8c9e9;
+  margin-bottom: 20px;
+}
+
+.panel {
+  background: rgba(15, 28, 62, 0.9);
+  border: 1px solid #31518d;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 15px 0;
+  text-align: left;
+}
+
+#chat {
+  height: 280px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.message {
+  padding: 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #174d75;
+  text-align: right;
+}
+
+.bot {
+  background: #242b55;
+  border-left: 3px solid #55eaff;
+}
+
+.input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input, select {
+  background: #09152e;
+  color: white;
+  border: 1px solid #42639b;
+  border-radius: 10px;
+  padding: 13px;
+  min-width: 0;
+}
+
+input {
+  flex: 1;
+}
+
+button {
+  background: linear-gradient(135deg, #00cfff, #536dff);
+  border: none;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.voice {
+  background: linear-gradient(135deg, #a32cff, #ed3eae);
+  font-size: 17px;
+  padding: 15px 22px;
+  border-radius: 30px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.feature {
+  background: #111f45;
+  padding: 16px 8px;
+  border: 1px solid #314d87;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.feature span {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+footer {
+  text-align: center;
+  color: #8297c0;
+  padding: 25px;
+  font-size: 12px;
+}
+
+@media(min-width:600px) {
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NOVA AI</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+  <div class="robot">🤖</div>
+
+  <h1>Hello, I am NOVA</h1>
+  <p class="subtitle">Your Personal Smart Robot Assistant</p>
+
+  <div class="panel">
+    <label for="language">Choose Language:</label>
+    <select id="language">
+      <option value="en-US">English</option>
+      <option value="mr-IN">Marathi</option>
+      <option value="hi-IN">Hindi</option>
+    </select>
+  </div>
+
+  <div class="panel">
+    <h3>💬 NOVA Conversation</h3>
+    <div id="chat">
+      <div class="message bot">
+        Hello! I am NOVA AI. Ask me something by typing or using your voice!
+      </div>
+    </div>
+
+    <div class="input-area">
+      <input id="question" type="text"
+        placeholder="Ask NOVA anything..."
+        onkeydown="if(event.key==='Enter') sendMessage()">
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div style="text-align:center;margin-top:15px">
+      <button class="voice" onclick="startListening()">
+        🎤 Speak to NOVA
+      </button>
+      <button onclick="stopSpeaking()">🔇 Stop Voice</button>
+    </div>
+
+    <p id="voiceStatus" style="text-align:center;color:#70eaff;margin-top:10px">
+      Ready to listen
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>⚡ Smart Features</h3>
+    <br>
+    <div class="features">
+      <div class="feature" onclick="quickAsk('Help me study Python')">
+        <span>📚</span>Study Assistant
+      </div>
+
+      <div class="feature" onclick="quickAsk('What is artificial intelligence?')">
+        <span>🧠</span>AI Knowledge
+      </div>
+
+      <div class="feature" onclick="quickAsk('What is the date and time?')">
+        <span>🕒</span>Date & Time
+      </div>
+
+      <div class="feature" onclick="quickAsk('Tell me about science')">
+        <span>🌌</span>Science
+      </div>
+
+      <div class="feature" onclick="quickAsk('Give me a motivational message')">
+        <span>✨</span>Motivation
+      </div>
+
+      <div class="feature" onclick="quickAsk('Help me with computer science')">
+        <span>💻</span>Computer Help
+      </div>
+
+      <div class="feature" onclick="quickAsk('Calculate 25 * 4')">
+        <span>🧮</span>Calculator
+      </div>
+
+      <div class="feature" onclick="clearChat()">
+        <span>🗑️</span>Clear Chat
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  NOVA AI — Your Smart Digital Companion
+  <br><br>
+  Created as a Computer Science Project
+</footer>
+
+<script>
+
+const chat = document.getElementById("chat");
+const questionInput = document.getElementById("question");
+const languageSelect = document.getElementById("language");
+
+let recognition = null;
+
+function addMessage(message, type) {
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = message;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function speak(text) {
+  if (!("speechSynthesis" in window)) {
+    document.getElementById("voiceStatus").textContent =
+      "Voice output is not supported in this browser.";
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = languageSelect.value;
+  speech.rate = 0.95;
+  speech.pitch = 1.05;
+
+  speechSynthesis.speak(speech);
+}
+
+function getAnswer(question) {
+  const q = question.toLowerCase();
+  const lang = languageSelect.value;
+
+  if (q.includes("hello") || q.includes("hi") ||
+      q.includes("नमस्कार") || q.includes("नमस्ते")) {
+    if (lang === "mr-IN") return "नमस्कार! मी NOVA AI आहे. तुला काय मदत करू?";
+    if (lang === "hi-IN") return "नमस्ते! मैं NOVA AI हूँ। मैं आपकी क्या मदद कर सकता हूँ?";
+    return "Hello! I am NOVA AI. How can I help you?";
+  }
+
+  if (q.includes("your name") || q.includes("who are you")) {
+    return "My name is NOVA. I am your smart digital robot assistant.";
+  }
+
+  if (q.includes("time") || q.includes("date") ||
+      q.includes("वेळ") || q.includes("तारीख")) {
+    return "Current date and time is " + new Date().toLocaleString();
+  }
+
+  if (q.includes("artificial intelligence") || q.includes("what is ai")) {
+    if (lang === "mr-IN") return "Artificial Intelligence म्हणजे कृत्रिम बुद्धिमत्ता. यामध्ये संगणकाला शिकणे, माहिती समजणे आणि निर्णय घेणे यांसारखी कामे करता येतात.";
+    if (lang === "hi-IN") return "Artificial Intelligence यानी कृत्रिम बुद्धिमत्ता। इसमें कंप्यूटर सीखने और जानकारी समझने जैसे काम कर सकते हैं।";
+    return "Artificial Intelligence is a technology that enables computers to perform tasks such as learning, understanding information and solving problems.";
+  }
+
+  if (q.includes("python")) {
+    return "Python is a popular programming language. It is used in Artificial Intelligence, Data Science, Web Development and Automation.";
+  }
+
+  if (q.includes("study") || q.includes("computer science")) {
+    return "Let's study step by step! Choose one topic, understand the basics, learn an example and then practise with a small program.";
+  }
+
+  if (q.includes("science")) {
+    return "Science helps us understand the universe, nature, energy, matter, planets and technology.";
+  }
+
+  if (q.includes("motivation")) {
+    return "Keep learning and practising. Every small step helps you build new skills. You can do it!";
+  }
+
+  if (q.includes("calculate")) {
+    return "For calculations, ask me in this format: Calculate 25 * 4. The calculator feature will be added in the next update.";
+  }
+
+  if (lang === "mr-IN") {
+    return "हा प्रश्न माझ्या सध्याच्या demo knowledge मध्ये नाही. खरे AI उत्तर मिळवण्यासाठी पुढील टप्प्यात AI Backend जोडू.";
+  }
+
+  if (lang === "hi-IN") {
+    return "यह प्रश्न मेरी वर्तमान demo knowledge में नहीं है। वास्तविक AI उत्तरों के लिए आगे AI Backend जोड़ा जाएगा।";
+  }
+
+  return "I am still learning! This is my first demo version. A real AI backend will be connected in the next version so I can answer a much wider range of questions.";
+}
+
+function sendMessage() {
+  const question = questionInput.value.trim();
+
+  if (!question) return;
+
+  addMessage(question, "user");
+  questionInput.value = "";
+
+  const answer = getAnswer(question);
+
+  setTimeout(() => {
+    addMessage(answer, "bot");
+    speak(answer);
+  }, 400);
+}
+
+function quickAsk(text) {
+  questionInput.value = text;
+  sendMessage();
+}
+
+function startListening() {
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    document.getElementById("voiceStatus").textContent =
+      "Voice input is not supported here. Try a supported browser.";
+    return;
+  }
+
+  recognition = new SpeechRecognition();
+  recognition.lang = languageSelect.value;
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = function() {
+    document.getElementById("voiceStatus").textContent =
+      "🎤 Listening... Speak now";
+  };
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript;
+    questionInput.value = text;
+    document.getElementById("voiceStatus").textContent =
+      "You said: " + text;
+    sendMessage();
+  };
+
+  recognition.onerror = function() {
+    document.getElementById("voiceStatus").textContent =
+      "Could not hear clearly. Please try again.";
+  };
+
+  recognition.onend = function() {
+    if (document.getElementById("voiceStatus").textContent.includes("Listening")) {
+      document.getElementById("voiceStatus").textContent = "Ready to listen";
+    }
+  };
+
+  recognition.start();
+}
+
+function stopSpeaking() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  if (recognition) {
+    recognition.stop();
+  }
+
+  document.getElementById("voiceStatus").textContent = "Voice stopped";
+}
+
+function clearChat() {
+  chat.innerHTML = "";
+  addMessage("Chat cleared! Hello again. How can I help you?", "bot");
+  stopSpeaking();
+}
+
+</script>
+
+</body>
+</html>
